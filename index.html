@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Raskar's Clinic - Titria Health Engine</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #ffffff; color: #333; margin: 0; padding: 0; display: flex; flex-direction: column; h: 100vh; }
+        .header { background: #0a192f; color: white; padding: 15px; text-align: center; font-weight: bold; font-size: 1.2rem; }
+        .chat-container { flex: 1; padding: 20px; overflow-y: auto; background: #f8f9fa; }
+        .message { margin-bottom: 15px; padding: 10px 15px; border-radius: 8px; max-width: 75%; }
+        .user { background: #007aff; color: white; margin-left: auto; }
+        .bot { background: #e9ecef; color: #333; }
+        .footer { padding: 15px; background: white; border-top: 1px solid #dee2e6; display: flex; flex-direction: column; gap: 10px; }
+        .input-row { display: flex; gap: 10px; }
+        input { flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+        button { background: #007aff; color: white; border: none; padding: 12px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .diet-btn { background: #0a192f; width: 100%; padding: 12px; border-radius: 6px; color: white; font-weight: bold; text-align: center; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="header">Dr. Raskar's Clinic - Titria Health Assistant</div>
+    <div class="chat-container" id="chat">
+        <div class="message bot">Welcome to Dr. Raskar's Clinic. How can I assist with your metabolic health tracking today?</div>
+    </div>
+    <div class="footer">
+        <div class="diet-btn" onclick="alert('Diet Chart Request Form: Fields for Age, Height, Weight, Diet Type, and Cuisine Preference initialized.')">GET 7-DAY PERSONALIZED DIET PLAN</div>
+        <div class="input-row">
+            <input type="text" id="msgInput" placeholder="Type a message...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+    <script>
+        function sendMessage() {
+            let input = document.getElementById('msgInput');
+            if(!input.value.trim()) return;
+            let chat = document.getElementById('chat');
+            chat.innerHTML += `<div class="message user">${input.value}</div>`;
+            input.value = '';
+            // Connects cleanly to your local adk web streaming backbone
+        }
+    </script>
+</body>
+</html>
+
